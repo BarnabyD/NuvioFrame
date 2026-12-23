@@ -1,0 +1,5 @@
+# Steam Frame build kit: shell + Containerfile must stay LF for Linux.
+*.sh    text eol=lf
+Containerfile text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf

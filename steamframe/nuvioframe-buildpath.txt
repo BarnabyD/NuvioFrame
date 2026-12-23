@@ -1,0 +1,77 @@
+==============================================
+ NuvioFrame build-path probe   (Wed Dec 23 06:09:06 PM ACDT 2026)
+==============================================
+
+## Identity / privilege
+  whoami:   steamos
+  id:       uid=1000(steamos) gid=1000(steamos) groups=1000(steamos),5(tty),963(leds),973(steamos-log-submitter),985(video),989(render),994(input),996(audio),998(wheel),1001(cdsp),1002(spidev),1003(perf),1004(gpiod),1005(fpga)
+  sudo -n:  NO (sudo needs a password or is unavailable)
+
+## Root filesystem writability (decides host-build vs sandbox-build)
+  /                not-writable-by-me
+  /usr             not-writable-by-me
+  /usr/lib         not-writable-by-me
+  /etc             not-writable-by-me
+  /var/lib/pacman  not-writable-by-me
+  / mount flags: rw,relatime,ssd,discard=async,space_cache=v2,subvolid=5,subvol=/
+
+## pacman state (only relevant if root is writable)
+  pacman version: 
+  sync DBs: none (pacman -Sy never run)
+  keyring dir: present
+  jdk-openjdk        25.0.5.1.u2-0.1
+  jre-openjdk        25.0.5.1.u2-0.1
+  mpv                1
+  libmpv             not-in-synced-db
+  webkit2gtk-4.1     2.50.5-1
+  webkitgtk-6.0      not-in-synced-db
+
+## Flatpak build tooling (the immutable-safe path)
+  flatpak-builder (host bin): MISSING
+  installed flatpak refs of interest:
+    com.nuvio.media.desktop	x86_64	master
+    com.stremio.Stremio	aarch64	stable
+    org.gnome.Platform	aarch64	50
+    org.gnome.Platform	x86_64	50
+  remotes:
+    flathub	https://dl.flathub.org/repo/
+
+## Already-installed Nuvio flatpak details (is it really aarch64?)
+            ID: com.nuvio.media.desktop
+           Ref: app/com.nuvio.media.desktop/x86_64/master
+          Arch: x86_64
+        Branch: master
+       Version: 0.1.44-beta
+     Installed: 259.7 MB
+       Runtime: org.gnome.Platform/x86_64/50
+
+## SDK openjdk extensions available (for sandbox builds)
+  (checking what the GNOME/freedesktop SDK can provide as a JDK)
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk		18.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk		19.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk		20.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk		21.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk	20.0.2+9	22.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk	jdk-23.0.2+7	23.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk	jdk-23.0.2+7	24.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk	jdk-27.0.1.1+4	25.08
+  OpenJDK SDK Extension	org.freedesktop.Sdk.Extension.openjdk	jdk-27.0.1.1+4	26.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		18.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		19.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		20.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		21.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		22.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		23.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		24.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		25.08
+  OpenJDK 11 SDK Extension	org.freedesktop.Sdk.Extension.openjdk11		26.08
+  OpenJDK 17 SDK Extension	org.freedesktop.Sdk.Extension.openjdk17		20.08
+  OpenJDK 17 SDK Extension	org.freedesktop.Sdk.Extension.openjdk17		21.08
+
+==============================================
+ Done -> /home/steamos/Desktop/nuvioframe-buildpath.txt
+
+ MANUAL TEST (run yourself, not in this script):
+   flatpak run com.nuvio.media.desktop
+ ...and tell me whether the Nuvio window actually opens and plays.
+==============================================

@@ -1,0 +1,3 @@
+$ flatpak run com.nuvio.media.desktop
+bwrap: execvp ldconfig: Exec format error
+error: ldconfig failed, exit status 256
