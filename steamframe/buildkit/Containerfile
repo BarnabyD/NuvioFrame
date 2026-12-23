@@ -57,9 +57,12 @@ ENV PATH=/opt/jdk/bin:${PATH}
 # The shared :composeApp module and :androidApp declare Android targets, so
 # Gradle needs a valid SDK just to *configure* the build -- even though our
 # desktop task never executes aapt2/d8/NDK (which ship x86_64-only and would
-# not run on aarch64 anyway). We bootstrap with a known-good cmdline-tools
-# zip, self-update to the latest, then install only what configuration needs:
-# the platform matching compileSdk (android-37) + platform-tools.
+# not run on aarch64 anyway). Installing cmdline-tools + platform-tools is
+# enough to make ANDROID_HOME a *valid* SDK location (the only thing that
+# blocked configuration). We deliberately do NOT install a compile platform
+# (platforms;android-NN): AGP only needs android.jar when it compiles Android
+# sources, which the desktop task never does -- and the requested compileSdk
+# (API 37) is not a published platform package yet.
 ENV ANDROID_HOME=/opt/android-sdk
 ENV ANDROID_SDK_ROOT=/opt/android-sdk
 RUN set -eux; \
@@ -71,7 +74,7 @@ RUN set -eux; \
     rm -f /tmp/cmdt.zip; \
     yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null; \
     "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
-        "platform-tools" "platforms;android-37" >/dev/null
+        "platform-tools" >/dev/null
 ENV PATH=${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools:${PATH}
 
 # Gradle caches/deps are mounted as a named volume at run time (see 02-build-app.sh)
@@ -84,7 +87,7 @@ RUN set -e; \
     echo "== toolchain check =="; \
     java -version; \
     javac -version; \
-    echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME/platforms" 2>&1; \
+    echo "ANDROID_HOME=$ANDROID_HOME (platform-tools only; no compile platform by design)"; \
     for m in mpv gtk+-3.0 webkit2gtk-4.1 x11 xcomposite xext gstreamer-1.0; do \
       printf '  %-16s ' "$m"; pkg-config --modversion "$m"; \
     done
