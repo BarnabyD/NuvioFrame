@@ -40,6 +40,15 @@ bash steamframe/buildkit/02-build-app.sh
 bash steamframe/buildkit/02-build-app.sh :composeApp:packageReleaseDeb
 ```
 
+```bash
+# 2a. Install the Flatpak build toolchain (user-level: GNOME 50 + Flatpak Builder)
+bash steamframe/buildkit/03-flatpak-setup.sh
+
+# 2b. Package the aarch64 bundle as a Flatpak (builds its own libmpv) and install it
+bash steamframe/buildkit/04-flatpak-build.sh
+# -> flatpak run com.nuvio.media.desktop
+```
+
 ## Notes
 - The image bundles a **headless Android SDK** (platform `android-37` +
   platform-tools). This is only because the shared `:composeApp` module and
@@ -47,9 +56,10 @@ bash steamframe/buildkit/02-build-app.sh :composeApp:packageReleaseDeb
   the build. Our desktop task never runs `aapt2`/`d8`/NDK (x86_64-only tools
   that wouldn't run on aarch64 anyway).
 
-## Next stages (not yet written — pending Stage 1 success)
-- **Stage 2:** package the bundle as an aarch64 Flatpak (`flatpak-builder`,
-  reusing upstream's `scripts/linux/nuvio-flatpak.yml`) and run it with proper
-  GPU/Wayland passthrough.
-- **Stage 3:** Steam Frame adaptations — 10-foot / controller navigation and
-  launching as a 2D panel in the VR compositor.
+## Stage status
+- **Stage 1 (DONE):** aarch64 app bundle + native player bridge compile on the
+  Frame (`01`/`02`).
+- **Stage 2 (in progress):** aarch64 Flatpak via `flatpak-builder` (`03`/`04`),
+  reusing upstream's `scripts/linux/nuvio-flatpak.yml`.
+- **Stage 3 (next):** Steam Frame adaptations — 10-foot / controller navigation
+  and launching as a 2D panel in the VR compositor.
