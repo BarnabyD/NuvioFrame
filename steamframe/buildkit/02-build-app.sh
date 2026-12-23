@@ -37,6 +37,13 @@ podman run --rm -it \
   bash -lc '
     set -e
     chmod +x ./gradlew
+    # The generateRuntimeConfigs task requires local.properties to exist.
+    # All runtime config keys default to empty, so a minimal file is fine
+    # (it is gitignored / machine-specific, hence created here not committed).
+    if [ ! -f local.properties ]; then
+      printf "sdk.dir=%s\n" "${ANDROID_HOME:-/opt/android-sdk}" > local.properties
+      echo "Created minimal local.properties (sdk.dir only)."
+    fi
     ./gradlew --no-daemon --stacktrace "'"$GRADLE_TASK"'"
   '
 
