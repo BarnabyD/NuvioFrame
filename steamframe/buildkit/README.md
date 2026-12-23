@@ -40,6 +40,13 @@ bash steamframe/buildkit/02-build-app.sh
 bash steamframe/buildkit/02-build-app.sh :composeApp:packageReleaseDeb
 ```
 
+## Notes
+- The image bundles a **headless Android SDK** (platform `android-37` +
+  platform-tools). This is only because the shared `:composeApp` module and
+  `:androidApp` declare Android targets, so Gradle needs an SDK to *configure*
+  the build. Our desktop task never runs `aapt2`/`d8`/NDK (x86_64-only tools
+  that wouldn't run on aarch64 anyway).
+
 ## Next stages (not yet written — pending Stage 1 success)
 - **Stage 2:** package the bundle as an aarch64 Flatpak (`flatpak-builder`,
   reusing upstream's `scripts/linux/nuvio-flatpak.yml`) and run it with proper
